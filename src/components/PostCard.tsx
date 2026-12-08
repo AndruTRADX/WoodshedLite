@@ -28,26 +28,52 @@ export const PostCard: React.FC<PostCardProps> = ({
   };
 
   return (
-    <IonCard button onClick={() => onOpenDetail(post.id)}>
-      <IonCardContent>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div>
-            <strong>{post.author}</strong>
+    <IonCard
+      button
+      onClick={() => onOpenDetail(post.id)}
+      style={
+        post.isOwn
+          ? { borderColor: 'rgba(245, 158, 11, 0.35)' }
+          : undefined
+      }
+    >
+      <IonCardContent style={{ padding: '14px 16px' }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '8px',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <strong style={{ fontSize: '0.98rem' }}>{post.author}</strong>
             {post.instrument && (
-              <IonChip outline style={{ marginLeft: '8px', height: '24px' }}>
-                <IonLabel>{post.instrument}</IonLabel>
+              <IonChip style={{ margin: 0, height: '24px' }}>
+                <IonLabel style={{ fontSize: '0.75rem' }}>{post.instrument}</IonLabel>
               </IonChip>
             )}
           </div>
-          <IonText color="medium">
-            <small>
+
+          <IonText color="medium" style={{ whiteSpace: 'nowrap' }}>
+            <small style={{ fontSize: '0.76rem' }}>
               {formattedDate}
               {post.hasBeenEdited ? ' · editado' : ''}
             </small>
           </IonText>
         </div>
 
-        <p style={{ marginTop: '10px', marginBottom: '8px' }}>{post.content}</p>
+        <p
+          style={{
+            marginTop: '12px',
+            marginBottom: '12px',
+            lineHeight: 1.45,
+            fontSize: '0.95rem',
+            whiteSpace: 'pre-line',
+          }}
+        >
+          {post.content}
+        </p>
 
         <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
           <LikeButton

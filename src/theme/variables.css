@@ -1,2 +1,122 @@
 /* For information on how to create your own theme, please refer to:
 http://ionicframework.com/docs/theming/ */
+:root {
+    --ion-font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* Tema claro por defecto */
+    --ion-background-color: #f8fafc;
+    --ion-background-color-rgb: 248, 250, 252;
+
+    --ion-text-color: #111827;
+    --ion-text-color-rgb: 17, 24, 39;
+
+    --ion-color-primary: #d97706;
+    --ion-color-primary-rgb: 217, 119, 6;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: #b45309;
+    --ion-color-primary-tint: #f59e0b;
+
+    --ion-card-background: #ffffff;
+    --ion-toolbar-background: #ffffff;
+    --ion-toolbar-color: #111827;
+    --ion-item-background: transparent;
+
+    --ion-color-medium: #4b5563;
+    --ion-color-medium-rgb: 75, 85, 99;
+}
+
+html.dark-theme {
+    --ion-background-color: #111317;
+    --ion-background-color-rgb: 17, 19, 23;
+
+    --ion-text-color: #f3f4f6;
+    --ion-text-color-rgb: 243, 244, 246;
+
+    --ion-color-primary: #f59e0b;
+    --ion-color-primary-rgb: 245, 158, 11;
+    --ion-color-primary-contrast: #111317;
+    --ion-color-primary-contrast-rgb: 17, 19, 23;
+    --ion-color-primary-shade: #d97706;
+    --ion-color-primary-tint: #fbbf24;
+
+    --ion-card-background: #1a1e26;
+    --ion-toolbar-background: #151921;
+    --ion-toolbar-color: #f3f4f6;
+    --ion-item-background: transparent;
+
+    --ion-color-medium: #9ca3af;
+    --ion-color-medium-rgb: 156, 163, 175;
+}
+
+ion-card {
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    border-radius: 14px;
+    margin: 10px 14px;
+}
+
+ion-chip {
+    --background: rgba(245, 158, 11, 0.16);
+    --color: #b45309;
+    font-weight: 600;
+}
+
+html.dark-theme ion-card {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+html.dark-theme ion-chip {
+    --background: rgba(245, 158, 11, 0.14);
+    --color: #fbbf24;
+    font-weight: 500;
+}
+
+html.dark-theme ion-select {
+    --placeholder-color: #9ca3af;
+    --placeholder-opacity: 1;
+    color: #f3f4f6;
+}
+
+html.dark-theme .alert-wrapper {
+    --background: #1a1e26;
+    background: #1a1e26;
+    color: #f3f4f6;
+}
+
+html.dark-theme .alert-title {
+    color: #f9fafb;
+}
+
+html.dark-theme .alert-radio-label {
+    color: #f3f4f6;
+}
+
+html.dark-theme .alert-radio-button[aria-checked='true'] .alert-radio-label {
+    color: #fbbf24;
+    font-weight: 600;
+}
+
+html.dark-theme .alert-radio-icon {
+    border-color: #9ca3af;
+}
+
+html.dark-theme .alert-radio-button[aria-checked='true'] .alert-radio-icon {
+    border-color: #f59e0b;
+}
+
+html.dark-theme .alert-radio-inner {
+    background: #f59e0b;
+}
+
+html.dark-theme .alert-button {
+    color: #fbbf24;
+}
+
+ion-button,
+ion-back-button,
+ion-fab-button {
+    min-width: 44px;
+    min-height: 44px;
+}

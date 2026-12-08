@@ -29,6 +29,7 @@ export function usePosts(): {
   reload: () => Promise<void>;
   createPost: (content: string, instrument: InstrumentType | null) => Promise<void>;
   updatePost: (id: string, content: string, instrument: InstrumentType | null) => Promise<void>;
+  deletePost: (id: string) => Promise<void>;
   toggleLike: (id: string) => Promise<void>;
   getPostById: (id: string) => Post | undefined;
 } {
@@ -127,6 +128,12 @@ export function usePosts(): {
     await triggerLikeFeedback(nowLiked);
   };
 
+  const deletePost = async (id: string): Promise<void> => {
+    const updated = posts.filter((post) => !(post.id === id && post.isOwn));
+    setPosts(updated);
+    await postRepository.saveAll(updated);
+  };
+
   const getPostById = (id: string): Post | undefined => {
     return posts.find((p) => p.id === id);
   };
@@ -137,6 +144,7 @@ export function usePosts(): {
     reload: loadPosts,
     createPost,
     updatePost,
+    deletePost,
     toggleLike,
     getPostById,
   };

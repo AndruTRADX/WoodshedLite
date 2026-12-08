@@ -25,7 +25,7 @@ import { usePosts } from '../hooks/usePosts';
 export const PostDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { getPostById, reload, toggleLike } = usePosts();
+  const { getPostById, reload, toggleLike, deletePost } = usePosts();
   const [showDeleteAlert, setShowDeleteAlert] = useState<boolean>(false);
   const [infoToast, setInfoToast] = useState<string | null>(null);
 
@@ -133,7 +133,14 @@ export const PostDetailPage: React.FC = () => {
               text: 'Eliminar',
               role: 'confirm',
               handler: () => {
-                setInfoToast('Eliminación definitiva programada para la entrega final.');
+                if (!post) return;
+                void (async () => {
+                  await deletePost(post.id);
+                  navigate('/feed', {
+                    replace: true,
+                    state: { toastMessage: 'Publicación eliminada' },
+                  });
+                })();
               },
             },
           ]}
